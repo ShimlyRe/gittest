@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/mybatis
+      # 数据库用户名
+    username: root
+      # 数据库密码
+    password: 1234567
+      # 数据库驱动类
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis:
+  # 扫描 resources 下指定路径的所有 XML 文件（注意通配符写法）
+  mapper-locations: classpath:Mapper/*.xml
+  # 实体类包路径（可选，配置后 XML 中 resultType 可简写类名）
+  type-aliases-package: com.study.mybatis.pojo
+  # 开启驼峰命名（数据库 create_time 映射实体 createTime）
+  configuration:
+    map-underscore-to-camel-case: true
+# 新增：日志配置（关键）
+#logging:
+#  level:
+#    # 1. 让 Mapper 接口所在包的日志级别为 DEBUG（输出 SQL）
+#    com.study.mybatis.Mapper: DEBUG
+#    # 2. 输出请求路径（Spring MVC 核心控制器）
+#    org.springframework.web.servlet.DispatcherServlet: DEBUG

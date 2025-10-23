@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.study.mybatis.Mapper.StudentMapper">
+
+    <!-- 添加学生 -->
+    <insert id="addStudent" parameterType="com.study.mybatis.pojo.Student">
+        INSERT INTO student(name, age, gender, major)
+        VALUES (#{name}, #{age}, #{gender}, #{major})
+    </insert>
+
+    <!-- 删除学生 -->
+    <delete id="deleteStudent" parameterType="int">
+        DELETE FROM student WHERE id = #{id}
+    </delete>
+
+    <!-- 更新学生 -->
+    <update id="updateStudent" parameterType="com.study.mybatis.pojo.Student">
+        UPDATE student
+        SET name = #{name}, age = #{age}, gender = #{gender}, major = #{major}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID查询学生 -->
+    <select id="getStudentById" parameterType="int" resultType="com.study.mybatis.pojo.Student">
+        SELECT * FROM student WHERE id = #{id}
+    </select>
+
+    <select id="getlist" resultType="com.study.mybatis.pojo.Student">
+        SELECT * FROM student
+    </select>
+    <select id="getcourse" resultType="com.study.mybatis.pojo.Course">
+        select * from course where student_id = #{id}
+    </select>
+
+</mapper>
